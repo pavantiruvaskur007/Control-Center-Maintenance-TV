@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CWP — Maintenance Control Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="tv">
+
+  <!-- HEADER -->
+  <header class="tv-head">
+    <svg class="tv-logo" viewBox="0 0 33.196 32" fill="none">
+      <path d="M.083 9.562L16.67 0l16.329 9.39-3.891 2.373L16.753 4.4 0 13.791z" fill="#1a2352"/>
+      <path d="M.083 17.09L16.67 7.531l9.728 5.754-3.891 2.114L16.753 11.932 0 21.322z" fill="#1a2352"/>
+      <path d="M33.113 22.634L16.863 32 .861 22.799l3.815-2.321L16.78 27.689l16.416-9.201z" fill="#1a2352"/>
+      <path d="M32.913 15.062L16.329 24.621l-9.728-5.751 3.891-2.118 5.755 3.471L32.999 10.83z" fill="#6CB8E7"/>
+    </svg>
+    <span class="tv-head-title">Maintenance Control Center</span>
+    <span class="tv-head-sep"></span>
+    <div class="ctx-pills">
+      <div class="ctx-pill"><span class="ctx-label">Plant</span><span class="ctx-value">Houston Refinery</span></div>
+      <div class="ctx-pill"><span class="ctx-label">Line</span><span class="ctx-value">All Lines</span></div>
+      <div class="ctx-pill"><span class="ctx-label">Shift</span><span class="ctx-value">Shift A</span></div>
+    </div>
+    <div class="tv-head-right">
+      <div class="tv-live-dot"></div>
+      <span class="tv-live-tag">Live</span>
+      <span class="tv-clock" id="clk">--:--:--</span>
+      <span class="tv-date" id="clk-d"></span>
+    </div>
+  </header>
+
+  <!-- MAIN GRID -->
+  <div class="grid">
+
+    <!-- 1. MAINTENANCE CAPACITY -->
+    <div class="widget widget-capacity">
+      <div class="widget-head">
+        <span class="material-icons-outlined widget-icon">engineering</span>
+        <span class="widget-title">Maintenance Capacity</span>
+      </div>
+      <div class="capacity-body">
+        <div class="capacity-main">
+          <!-- Pie chart: Wrench vs Idle breakdown -->
+          <div class="cap-pie-group">
+            <div class="cap-pie-container">
+              <!-- C=2π×62=389.56 | 74%=288.27 | 14%=54.54 | 7%=27.27 | 5%=19.48 -->
+              <!-- starts: 0, 288.27, 342.81, 370.08 | angles: 0°, 266.4°, 316.7°, 341.9° -->
+              <svg class="cap-pie-svg" viewBox="0 0 160 160">
+                <circle cx="80" cy="80" r="62" fill="none" stroke="var(--surface-3)" stroke-width="20"/>
+                <circle class="pie-seg" cx="80" cy="80" r="62" fill="none" stroke="var(--green)" stroke-width="20"
+                  stroke-dasharray="288.27 101.29" stroke-dashoffset="0" transform="rotate(-90 80 80)"/>
+                <circle class="pie-seg" cx="80" cy="80" r="62" fill="none" stroke="var(--red-soft)" stroke-width="20"
+                  stroke-dasharray="54.54 335.02" stroke-dashoffset="-288.27" transform="rotate(-90 80 80)"/>
+                <circle class="pie-seg" cx="80" cy="80" r="62" fill="none" stroke="var(--amber)" stroke-width="20"
+                  stroke-dasharray="27.27 362.29" stroke-dashoffset="-342.81" transform="rotate(-90 80 80)"/>
+                <circle class="pie-seg" cx="80" cy="80" r="62" fill="none" stroke="var(--blue)" stroke-width="20"
+                  stroke-dasharray="19.48 370.08" stroke-dashoffset="-370.08" transform="rotate(-90 80 80)"/>
+                <!-- White 1px separators (ring: y 8→28 at top) -->
+                <line class="pie-gap" x1="80" y1="8" x2="80" y2="28" transform="rotate(0 80 80)"/>
+                <line class="pie-gap" x1="80" y1="8" x2="80" y2="28" transform="rotate(266.4 80 80)"/>
+                <line class="pie-gap" x1="80" y1="8" x2="80" y2="28" transform="rotate(316.7 80 80)"/>
+                <line class="pie-gap" x1="80" y1="8" x2="80" y2="28" transform="rotate(341.9 80 80)"/>
+              </svg>
+              <div class="cap-pie-center">
+                <span class="cap-pie-val">74%</span>
+                <span class="cap-pie-label">Wrench</span>
+              </div>
+            </div>
+          </div>
+          <!-- Right side: bars + breakdown -->
+          <div class="cap-details">
+            <div class="gauge-label">Planned vs Actual</div>
+            <div class="gauge-bars">
+              <div class="gauge-row">
+                <span class="gauge-tag">Planned</span>
+                <div class="gauge-track"><div class="gauge-fill" style="width:100%;background:var(--blue-muted)"></div></div>
+                <span class="gauge-val">25</span>
+              </div>
+              <div class="gauge-row">
+                <span class="gauge-tag">Actual</span>
+                <div class="gauge-track"><div class="gauge-fill" style="width:72%;background:var(--amber)"></div></div>
+                <span class="gauge-val" style="color:var(--amber)">18</span>
+              </div>
+            </div>
+            <div class="cap-breakdown">
+              <div class="cap-bk-item">
+                <span class="cap-bk-dot" style="background:var(--green)"></span>
+                <span class="cap-bk-name">Wrench Time</span>
+                <span class="cap-bk-val" style="color:var(--green)">74%</span>
+              </div>
+              <div class="cap-bk-item">
+                <span class="cap-bk-dot" style="background:var(--red-soft)"></span>
+                <span class="cap-bk-name">Waiting on Parts</span>
+                <span class="cap-bk-val" style="color:var(--red-soft)">14%</span>
+              </div>
+              <div class="cap-bk-item">
+                <span class="cap-bk-dot" style="background:var(--amber)"></span>
+                <span class="cap-bk-name">Waiting on Permits</span>
+                <span class="cap-bk-val" style="color:var(--amber)">7%</span>
+              </div>
+              <div class="cap-bk-item">
+                <span class="cap-bk-dot" style="background:var(--blue)"></span>
+                <span class="cap-bk-name">Coordination Delays</span>
+                <span class="cap-bk-val" style="color:var(--blue)">5%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. BACKLOG STATUS -->
+    <div class="widget widget-backlog">
+      <div class="widget-head">
+        <span class="material-icons-outlined widget-icon">inventory_2</span>
+        <span class="widget-title">Backlog Status</span>
+      </div>
+      <div class="backlog-body">
+        <div class="backlog-main">
+          <!-- Donut pie chart -->
+          <div class="backlog-pie-group">
+            <div class="backlog-pie-container">
+              <!-- C=389.56 | 38.3%=149.2 | 36.2%=141.0 | 25.5%=99.3 -->
+              <!-- starts: 0, 149.2, 290.2 | angles: 0°, 137.9°, 268.1° -->
+              <svg class="backlog-pie-svg" viewBox="0 0 160 160">
+                <circle cx="80" cy="80" r="62" fill="none" stroke="var(--surface-3)" stroke-width="22"/>
+                <circle class="pie-seg" cx="80" cy="80" r="62" fill="none" stroke="var(--green)" stroke-width="22"
+                  stroke-dasharray="149.2 240.4" stroke-dashoffset="0" transform="rotate(-90 80 80)"/>
+                <circle class="pie-seg" cx="80" cy="80" r="62" fill="none" stroke="var(--amber)" stroke-width="22"
+                  stroke-dasharray="141.0 248.6" stroke-dashoffset="-149.2" transform="rotate(-90 80 80)"/>
+                <circle class="pie-seg" cx="80" cy="80" r="62" fill="none" stroke="var(--red)" stroke-width="22"
+                  stroke-dasharray="99.3 290.3" stroke-dashoffset="-290.2" transform="rotate(-90 80 80)"/>
+                <!-- White 1px separators (ring: y 7→29 at top) -->
+                <line class="pie-gap" x1="80" y1="7" x2="80" y2="29" transform="rotate(0 80 80)"/>
+                <line class="pie-gap" x1="80" y1="7" x2="80" y2="29" transform="rotate(137.9 80 80)"/>
+                <line class="pie-gap" x1="80" y1="7" x2="80" y2="29" transform="rotate(268.1 80 80)"/>
+              </svg>
+              <div class="backlog-pie-center">
+                <span class="backlog-number">47</span>
+                <span class="backlog-unit">Total WOs</span>
+              </div>
+            </div>
+          </div>
+          <!-- Right side: aging legend -->
+          <div class="backlog-details">
+            <div class="aging-item">
+              <span class="aging-dot-lg" style="background:var(--green)"></span>
+              <div class="aging-info">
+                <span class="aging-range">0–7 days</span>
+                <span class="aging-desc">Recent</span>
+              </div>
+              <span class="aging-val" style="color:var(--green)">18</span>
+            </div>
+            <div class="aging-item">
+              <span class="aging-dot-lg" style="background:var(--amber)"></span>
+              <div class="aging-info">
+                <span class="aging-range">7–30 days</span>
+                <span class="aging-desc">Aging</span>
+              </div>
+              <span class="aging-val" style="color:var(--amber)">17</span>
+            </div>
+            <div class="aging-item">
+              <span class="aging-dot-lg" style="background:var(--red)"></span>
+              <div class="aging-info">
+                <span class="aging-range">30+ days</span>
+                <span class="aging-desc">Critical</span>
+              </div>
+              <span class="aging-val" style="color:var(--red)">12</span>
+            </div>
+          </div>
+        </div>
+        <div class="backlog-oldest">
+          <span class="material-icons-outlined" style="font-size:18px;color:var(--red-soft)">error</span>
+          <span class="oldest-text">Oldest: <strong>WO-3847</strong> — Pump P-112 overhaul <span class="oldest-days">68 days</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. ACTIVE ISSUES -->
+    <div class="widget widget-issues">
+      <div class="widget-head">
+        <span class="material-icons-outlined widget-icon">report_problem</span>
+        <span class="widget-title">Active Issues</span>
+      </div>
+      <div class="issues-body">
+        <div class="issues-counts">
+          <div class="issue-count">
+            <span class="issue-num" style="color:var(--blue)">12</span>
+            <span class="issue-label">Open</span>
+          </div>
+          <div class="issue-count">
+            <span class="issue-num" style="color:var(--amber)">8</span>
+            <span class="issue-label">In Progress</span>
+          </div>
+          <div class="issue-count">
+            <span class="issue-num" style="color:var(--red)">3</span>
+            <span class="issue-label">Escalated</span>
+          </div>
+        </div>
+        <div class="issues-list">
+          <div class="issue-row issue-critical">
+            <div class="issue-severity sev-red"></div>
+            <div class="issue-info">
+              <span class="issue-name">Compressor C-201 Vibration</span>
+              <span class="issue-owner">J. Martinez</span>
+            </div>
+            <div class="issue-impact">
+              <span class="issue-loss issue-loss-red">180 min</span>
+              <span class="issue-loss-label">downtime</span>
+            </div>
+          </div>
+          <div class="issue-row issue-critical">
+            <div class="issue-severity sev-red"></div>
+            <div class="issue-info">
+              <span class="issue-name">Heat Exchanger E-105 Leak</span>
+              <span class="issue-owner">R. Thompson</span>
+            </div>
+            <div class="issue-impact">
+              <span class="issue-loss issue-loss-red">120 min</span>
+              <span class="issue-loss-label">downtime</span>
+            </div>
+          </div>
+          <div class="issue-row">
+            <div class="issue-severity sev-amber"></div>
+            <div class="issue-info">
+              <span class="issue-name">Valve V-308 Sticking</span>
+              <span class="issue-owner">A. Chen</span>
+            </div>
+            <div class="issue-impact">
+              <span class="issue-loss issue-loss-amber">45 min</span>
+              <span class="issue-loss-label">downtime</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. PRODUCTION IMPACT — Auto-scrolling -->
+    <div class="widget widget-impact">
+      <div class="widget-head">
+        <span class="material-icons-outlined widget-icon">trending_down</span>
+        <span class="widget-title">Top Loss Drivers</span>
+        <span class="widget-subtitle">Maintenance Related</span>
+        <div class="impact-legend">
+          <span class="impact-legend-item"><span class="impact-legend-dot" style="background:var(--red-soft)"></span>Downtime</span>
+          <span class="impact-legend-item"><span class="impact-legend-dot" style="background:var(--purple)"></span>Throughput Loss</span>
+        </div>
+      </div>
+      <!-- Column headers -->
+      <div class="impact-cols">
+        <span class="impact-col impact-col-rank"></span>
+        <span class="impact-col impact-col-name">Issue</span>
+        <span class="impact-col impact-col-line">Location</span>
+        <span class="impact-col impact-col-bars">Downtime / Throughput Loss</span>
+      </div>
+      <!-- Scrolling container -->
+      <div class="impact-scroll" id="impact-scroll">
+        <div class="impact-scroll-inner" id="impact-rows">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. WORK ORDER EXECUTION -->
+    <div class="widget widget-wo">
+      <div class="widget-head">
+        <span class="material-icons-outlined widget-icon">assignment_turned_in</span>
+        <span class="widget-title">Work Order Execution</span>
+      </div>
+      <div class="wo-body">
+        <!-- Top summary row: ring + counts -->
+        <div class="wo-summary">
+          <div class="wo-ring-group">
+            <div class="wo-ring-container">
+              <!-- C=2π×50=314.16 | 61%=191.6 | offset=314.16-191.6=122.5 -->
+              <svg class="wo-ring-svg" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="50" fill="none" stroke="var(--surface-3)" stroke-width="10"/>
+                <circle cx="60" cy="60" r="50" fill="none" stroke="var(--green)" stroke-width="10"
+                  stroke-dasharray="314.2" stroke-dashoffset="122.5" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+              </svg>
+              <div class="wo-ring-inner">
+                <span class="wo-ring-val">61%</span>
+                <span class="wo-ring-label">Complete</span>
+              </div>
+            </div>
+          </div>
+          <div class="wo-counts">
+            <div class="wo-count-item">
+              <span class="wo-count-dot" style="background:var(--green)"></span>
+              <span class="wo-count-label">Closed</span>
+              <span class="wo-count-val" style="color:var(--green)">52</span>
+            </div>
+            <div class="wo-count-item">
+              <span class="wo-count-dot" style="background:var(--blue)"></span>
+              <span class="wo-count-label">Open</span>
+              <span class="wo-count-val" style="color:var(--blue)">18</span>
+            </div>
+            <div class="wo-count-item">
+              <span class="wo-count-dot" style="background:var(--red)"></span>
+              <span class="wo-count-label">Delayed</span>
+              <span class="wo-count-val wo-delayed" style="color:var(--red)">15</span>
+            </div>
+          </div>
+        </div>
+        <!-- Bottom panels: side by side -->
+        <div class="wo-panels">
+          <!-- Delayed WOs by Technician — auto-scroll table -->
+          <div class="wo-delay-section">
+            <div class="wo-delay-head">
+              <span class="material-icons-outlined" style="font-size:14px;color:var(--amber)">warning</span>
+              <span class="wo-delay-title">Delays by Technician</span>
+            </div>
+            <div class="wo-delay-cols">
+              <span class="wo-delay-col wo-delay-col-name">Technician</span>
+              <span class="wo-delay-col wo-delay-col-count">WOs</span>
+            </div>
+            <div class="wo-delay-scroll" id="wo-delay-scroll">
+              <div class="wo-delay-scroll-inner" id="wo-delay-rows">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+          </div>
+          <!-- Top 5 Delay Reasons -->
+          <div class="wo-reasons-section">
+            <div class="wo-reasons-head">
+              <span class="material-icons-outlined" style="font-size:14px;color:var(--text-3)">help_outline</span>
+              <span class="wo-reasons-title">Top Delay Reasons</span>
+            </div>
+            <div class="wo-reasons-list">
+              <div class="wo-reason-row">
+                <span class="wo-reason-num">1</span>
+                <span class="wo-reason-name">Spare parts unavailable</span>
+                <span class="wo-reason-count">5</span>
+              </div>
+              <div class="wo-reason-row">
+                <span class="wo-reason-num">2</span>
+                <span class="wo-reason-name">Permit approval pending</span>
+                <span class="wo-reason-count">4</span>
+              </div>
+              <div class="wo-reason-row">
+                <span class="wo-reason-num">3</span>
+                <span class="wo-reason-name">Resource conflict</span>
+                <span class="wo-reason-count">3</span>
+              </div>
+              <div class="wo-reason-row">
+                <span class="wo-reason-num">4</span>
+                <span class="wo-reason-name">Scope change mid-job</span>
+                <span class="wo-reason-count">2</span>
+              </div>
+              <div class="wo-reason-row">
+                <span class="wo-reason-num">5</span>
+                <span class="wo-reason-name">Equipment access blocked</span>
+                <span class="wo-reason-count">1</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /grid -->
+
+</div><!-- /tv -->
+
+<script src="script.js"></script>
+</body>
+</html>
